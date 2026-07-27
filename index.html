@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Carlo Luigi Gavieta's network engineering portfolio featuring an enterprise Cisco Packet Tracer topology, per-device configurations, dual-stack routing, services, and validated IP planning.">
+  <meta name="description" content="Carlo Luigi Gavieta's network engineering portfolio featuring an enterprise Cisco Packet Tracer topology, ACLs, static routes, NAT/PAT, dual-stack routing, services, and validated IP planning.">
   <title>Carlo Luigi Gavieta | Network Engineering Portfolio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -78,8 +78,8 @@
       <div class="project-facts">
         <div>
           <span>Routing</span>
-          <strong>OSPFv2 and OSPFv3</strong>
-          <p>Area 0 routing connects the main campus, FEU site, and the IPv6 student networks.</p>
+          <strong>OSPFv2, OSPFv3, static routes</strong>
+          <p>Area 0 routing connects the sites while IPv4 default routes forward public traffic to the cable and DSL gateways.</p>
         </div>
         <div>
           <span>Services</span>
@@ -110,14 +110,20 @@
         <article>
           <span class="layer-number">02</span>
           <h3>Enterprise routing</h3>
-          <p>Router-on-a-stick gateways, centralized DHCP, remote relays, OSPF, OSPFv3, and a routed serial transit.</p>
+          <p>Router-on-a-stick gateways, centralized DHCP, remote relays, OSPF, OSPFv3, routed serial transit, and static IPv4 default routes.</p>
           <div class="tech-line">10.255.255.0/30 / 2001:db8:acad:ff::/64</div>
         </article>
         <article>
           <span class="layer-number">03</span>
           <h3>ISP and services</h3>
-          <p>NAT overload, default-route propagation, Cloud-PT cable and DSL mappings, public DNS, web, and TFTP services.</p>
+          <p>Cloud-PT cable and DSL mappings connect the campus to public DNS, web, and TFTP services through separate WAN exits.</p>
           <div class="tech-line">Coax7 to G8 / Modem4 to G9</div>
+        </article>
+        <article>
+          <span class="layer-number">04</span>
+          <h3>Routing and edge policy</h3>
+          <p>Standard ACLs identify translatable private networks, NAT overload provides PAT at both WAN edges, and static default routes support OSPF default-route propagation.</p>
+          <div class="tech-line">ACL 1 / ip route / NAT overload</div>
         </article>
       </div>
     </section>
@@ -146,7 +152,11 @@ int g0/0/1.100
  ipv6 address 2001:db8:acad:1::1/64
 
 router ospf 10
- router-id 3.3.3.3</code></pre>
+ router-id 3.3.3.3
+
+access-list 1 permit 10.0.0.0 0.255.255.255
+ip route 0.0.0.0 0.0.0.0 201.201.201.130
+ip nat inside source list 1 interface g0/0/0 overload</code></pre>
         <div class="configuration-preview-footer">
           <span>11 devices</span>
           <span>Passwords masked</span>
@@ -206,13 +216,14 @@ router ospf 10
         <article>
           <span class="proof-status">Pass</span>
           <h3>Routing</h3>
-          <p>Full OSPF neighbors, remote-site routes, and an advertised IPv4 default route.</p>
-          <code>show ip ospf neighbor</code>
+          <p>Full OSPF neighbors, remote-site routes, and static IPv4 default routes through both ISP gateways.</p>
+          <code>show ip route</code>
         </article>
         <article>
           <span class="proof-status">Pass</span>
-          <h3>Translation</h3>
-          <p>Main and FEU clients reach public services through separate PAT addresses.</p>
+          <h3>ACL and NAT/PAT</h3>
+          <p>ACL 1 selects the private source networks, and main and FEU clients reach public services through separate PAT addresses.</p>
+          <code>show access-lists</code>
           <code>show ip nat translations</code>
         </article>
         <article>
