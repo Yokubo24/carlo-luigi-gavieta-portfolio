@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S2 Cisco Packet Tracer configuration for Carlo Luigi Gavieta's enterprise topology.">
+  <title>S2 configuration | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#configuration">Skip to configuration</a>
+    
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <nav aria-label="Configuration navigation">
+        <a  href="index.html">All devices</a>
+        <a href="../index.html#work">Project</a>
+        <a href="../index.html#address-plan">IP plan</a>
+      </nav>
+    </header>
+    <main>
+      <section class="device-hero">
+        <div>
+          <p class="eyebrow">Access switching / 07 of 11</p>
+          <h1>S2</h1>
+          <p class="device-role">Campus access switch</p>
+        </div>
+        <p class="device-summary">VTP client with redundant trunks, IT support access ports, a data-center server port, and the S5 downstream trunk.</p>
+      </section>
+
+      <section class="config-section" id="configuration" aria-labelledby="config-title">
+        <div class="config-heading">
+          <div>
+            <p class="eyebrow">Cisco IOS</p>
+            <h2 id="config-title">Device-only configuration</h2>
+          </div>
+          <button class="copy-button" type="button" data-copy-config>Copy configuration</button>
+        </div>
+        <div class="code-window">
+          <div class="code-bar"><span></span><span></span><span></span><small>s2.cfg</small></div>
+          <pre><code id="device-config">hostname S2
+
+vtp domain Tamaraw
+vtp mode client
+vtp password &lt;REDACTED&gt;
+vtp version 2
+
+int g0/2
+description S2 to CoreS1
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int g0/1
+description S2 to S3
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int range f0/20, f0/24
+description S2 to ITSupp PC17-18
+switchport mode access
+switchport access vlan 600
+
+int f0/2
+description S2 to FTPServer
+switchport mode access
+switchport access vlan 200
+
+int f0/23
+description S2 to S5
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600</code></pre>
+        </div>
+        <p class="credential-note">Passwords and secrets are masked in this public portfolio copy.</p>
+      </section>
+
+      <aside class="review-note" aria-labelledby="note-title">
+        <p class="eyebrow">Review note</p>
+        <h2 id="note-title">What to verify</h2>
+        <p>No VLAN 99 management SVI or default gateway appears in the supplied configuration. Add them only if remote switch management is part of the lab objective.</p>
+      </aside>
+
+      <nav class="device-pagination" aria-label="Previous and next device"><a class="device-nav-link previous" href="coresw2.html"><span>Previous device</span><strong>CoreSW2</strong></a><a class="device-nav-link next" href="s3.html"><span>Next device</span><strong>S3</strong></a></nav>
+    </main>
+    
+    <footer>
+      <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

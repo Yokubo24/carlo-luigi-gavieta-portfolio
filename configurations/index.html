@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Per-device Cisco Packet Tracer configurations for an enterprise campus network.">
+  <title>Device configurations | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#devices">Skip to devices</a>
+    
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <nav aria-label="Configuration navigation">
+        <a aria-current="page" href="index.html">All devices</a>
+        <a href="../index.html#work">Project</a>
+        <a href="../index.html#address-plan">IP plan</a>
+      </nav>
+    </header>
+    <main>
+      <section class="library-hero">
+        <p class="eyebrow">Enterprise topology / configuration library</p>
+        <h1>One device.<br>One clear configuration.</h1>
+        <p>Every running configuration is separated by device for quick review, demonstration, and troubleshooting. Public credentials are masked without changing the network logic.</p>
+        <div class="hero-metrics" aria-label="Configuration summary">
+          <div><strong>11</strong><span>Devices</span></div>
+          <div><strong>592</strong><span>Configuration lines</span></div>
+          <div><strong>IPv4 + IPv6</strong><span>Routing scope</span></div>
+        </div>
+      </section>
+
+      <section class="review-band" aria-labelledby="review-title">
+        <div>
+          <p class="eyebrow">Configuration review</p>
+          <h2 id="review-title">Strong structure, with five items to verify</h2>
+        </div>
+        <ul class="review-list">
+          <li><span>01</span><p><strong>IPv6 DNS assignment</strong>The DHCPv6 pools advertise 2001:db8:acad:1::10, but no interface or server in this file owns that address.</p></li>
+          <li><span>02</span><p><strong>Switch management</strong>S2 through S5 have no VLAN 99 management SVI or default gateway; S6 is the only access switch with both.</p></li>
+          <li><span>03</span><p><strong>Switch model syntax</strong>The F0/x and G0/x interface names fit a 3560-24PS. Confirm the actual model; a 3650-24PS normally uses Gi1/0/x and fixed 802.1Q trunking.</p></li>
+          <li><span>04</span><p><strong>Access-port hardening</strong>PortFast and port security can be added to confirmed end-device ports, never to inter-switch trunks.</p></li>
+          <li><span>05</span><p><strong>20thUH IPv6 placement</strong>The topology places 2001:db8:acad:1::20/64 at the FEU data center, but FEURouter only routes 2001:db8:acad:2::/64 on VLAN 100. Move the host or add the correct routed VLAN prefix.</p></li>
+        </ul>
+      </section>
+
+      <section class="device-library" id="devices" aria-labelledby="devices-title">
+        <div class="section-title">
+          <p class="eyebrow">Browse by device</p>
+          <h2 id="devices-title">Configuration files</h2>
+          <a class="download-link" href="all-devices.txt" download>Download masked configuration</a>
+        </div>
+        <div class="device-list">
+          <a class="device-row" href="core1.html">
+            <span class="device-number">01</span>
+            <span><strong>Core1</strong><small>Primary campus edge</small></span>
+            <span class="device-group">Core routing</span>
+            <span class="device-lines">148 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="core2.html">
+            <span class="device-number">02</span>
+            <span><strong>Core2</strong><small>Secondary campus and FEU edge</small></span>
+            <span class="device-group">Core routing</span>
+            <span class="device-lines">78 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="feurouter.html">
+            <span class="device-number">03</span>
+            <span><strong>FEURouter</strong><small>FEU branch gateway</small></span>
+            <span class="device-group">Branch routing</span>
+            <span class="device-lines">63 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="isprouter.html">
+            <span class="device-number">04</span>
+            <span><strong>ISPRouter</strong><small>Public services router</small></span>
+            <span class="device-group">ISP edge</span>
+            <span class="device-lines">31 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="coresw1.html">
+            <span class="device-number">05</span>
+            <span><strong>CoreSW1</strong><small>Secondary STP root</small></span>
+            <span class="device-group">Core switching</span>
+            <span class="device-lines">56 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="coresw2.html">
+            <span class="device-number">06</span>
+            <span><strong>CoreSW2</strong><small>Primary STP root</small></span>
+            <span class="device-group">Core switching</span>
+            <span class="device-lines">57 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="s2.html">
+            <span class="device-number">07</span>
+            <span><strong>S2</strong><small>Campus access switch</small></span>
+            <span class="device-group">Access switching</span>
+            <span class="device-lines">31 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="s3.html">
+            <span class="device-number">08</span>
+            <span><strong>S3</strong><small>Campus transit and access switch</small></span>
+            <span class="device-group">Access switching</span>
+            <span class="device-lines">31 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="s4.html">
+            <span class="device-number">09</span>
+            <span><strong>S4</strong><small>Department access switch</small></span>
+            <span class="device-group">Access switching</span>
+            <span class="device-lines">31 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="s5.html">
+            <span class="device-number">10</span>
+            <span><strong>S5</strong><small>Student access switch</small></span>
+            <span class="device-group">Access switching</span>
+            <span class="device-lines">27 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+          <a class="device-row" href="s6.html">
+            <span class="device-number">11</span>
+            <span><strong>S6</strong><small>FEU branch access switch</small></span>
+            <span class="device-group">Branch switching</span>
+            <span class="device-lines">39 lines</span>
+            <span class="row-action" aria-hidden="true">Open</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

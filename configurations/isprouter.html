@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ISPRouter Cisco Packet Tracer configuration for Carlo Luigi Gavieta's enterprise topology.">
+  <title>ISPRouter configuration | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#configuration">Skip to configuration</a>
+    
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <nav aria-label="Configuration navigation">
+        <a  href="index.html">All devices</a>
+        <a href="../index.html#work">Project</a>
+        <a href="../index.html#address-plan">IP plan</a>
+      </nav>
+    </header>
+    <main>
+      <section class="device-hero">
+        <div>
+          <p class="eyebrow">ISP edge / 04 of 11</p>
+          <h1>ISPRouter</h1>
+          <p class="device-role">Public services router</p>
+        </div>
+        <p class="device-summary">Terminates the cable and DSL WAN ranges and provides directly connected gateways for DNS, TFTP, and web services.</p>
+      </section>
+
+      <section class="config-section" id="configuration" aria-labelledby="config-title">
+        <div class="config-heading">
+          <div>
+            <p class="eyebrow">Cisco IOS</p>
+            <h2 id="config-title">Device-only configuration</h2>
+          </div>
+          <button class="copy-button" type="button" data-copy-config>Copy configuration</button>
+        </div>
+        <div class="code-window">
+          <div class="code-bar"><span></span><span></span><span></span><small>isprouter.cfg</small></div>
+          <pre><code id="device-config">hostname ISPRouter
+
+int f0/1
+description ISPRouter to Cloud-PT_Core1
+ip address 201.201.201.130 255.255.255.248
+no shutdown
+
+int f0/0
+description ISPRouter to Cloud-PT_Core2
+ip address 202.202.202.194 255.255.255.248
+no shutdown
+
+int e0/3/0
+description ISPRouter to ISP2_DNS_Server
+ip address 201.201.201.137 255.255.255.248
+no shutdown
+
+int e0/1/0
+description ISPRouter to TFTPServer
+ip address 120.98.52.49 255.255.255.248
+no shutdown
+
+int f1/1
+description ISPRouter to WebServer_cisco.com
+ip address 122.5.128.25 255.255.255.248
+no shutdown
+
+int f1/0
+description ISPRouter to ISP3_DNS_Server
+ip address 203.203.203.2 255.255.255.248
+no shutdown</code></pre>
+        </div>
+        <p class="credential-note">Passwords and secrets are masked in this public portfolio copy.</p>
+      </section>
+
+      <aside class="review-note" aria-labelledby="note-title">
+        <p class="eyebrow">Review note</p>
+        <h2 id="note-title">What to verify</h2>
+        <p>The six connected IPv4 networks do not overlap. With campus NAT enabled, no route to private campus addresses is required for ordinary client-to-public-server tests.</p>
+      </aside>
+
+      <nav class="device-pagination" aria-label="Previous and next device"><a class="device-nav-link previous" href="feurouter.html"><span>Previous device</span><strong>FEURouter</strong></a><a class="device-nav-link next" href="coresw1.html"><span>Next device</span><strong>CoreSW1</strong></a></nav>
+    </main>
+    
+    <footer>
+      <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

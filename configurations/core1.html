@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Core1 Cisco Packet Tracer configuration for Carlo Luigi Gavieta's enterprise topology.">
+  <title>Core1 configuration | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#configuration">Skip to configuration</a>
+    
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <nav aria-label="Configuration navigation">
+        <a  href="index.html">All devices</a>
+        <a href="../index.html#work">Project</a>
+        <a href="../index.html#address-plan">IP plan</a>
+      </nav>
+    </header>
+    <main>
+      <section class="device-hero">
+        <div>
+          <p class="eyebrow">Core routing / 01 of 11</p>
+          <h1>Core1</h1>
+          <p class="device-role">Primary campus edge</p>
+        </div>
+        <p class="device-summary">Centralized DHCP and DHCPv6, campus gateways, OSPF, OSPFv3, NAT overload, and the cable WAN exit.</p>
+      </section>
+
+      <section class="config-section" id="configuration" aria-labelledby="config-title">
+        <div class="config-heading">
+          <div>
+            <p class="eyebrow">Cisco IOS</p>
+            <h2 id="config-title">Device-only configuration</h2>
+          </div>
+          <button class="copy-button" type="button" data-copy-config>Copy configuration</button>
+        </div>
+        <div class="code-window">
+          <div class="code-bar"><span></span><span></span><span></span><small>core1.cfg</small></div>
+          <pre><code id="device-config">hostname Core1
+service password-encryption
+ip domain-name cisco.com
+enable password &lt;REDACTED&gt;
+username admin secret &lt;REDACTED&gt;
+crypto key generate rsa general-keys modulus 1024
+line console 0
+password &lt;REDACTED&gt;
+login local
+line vty 0 4
+password &lt;REDACTED&gt;
+login local
+transport input ssh
+
+ip dhcp excluded-address 10.0.0.1 10.0.0.2
+ip dhcp excluded-address 10.0.0.3
+ip dhcp excluded-address 10.10.0.1
+ip dhcp excluded-address 10.0.16.1 10.0.16.2
+ip dhcp excluded-address 10.10.16.1 10.10.16.10
+ip dhcp excluded-address 10.0.18.1 10.0.18.2
+ip dhcp excluded-address 10.10.18.1
+ip dhcp excluded-address 10.0.24.1 10.0.24.2
+ip dhcp excluded-address 10.10.24.1
+
+ipv6 unicast-routing
+ipv6 dhcp pool Students_v6
+address prefix 2001:db8:acad:1::/64
+dns-server 2001:db8:acad:1::10
+domain-name cisco.com
+
+ipv6 unicast-routing
+ipv6 dhcp pool Students2_v6
+address prefix 2001:db8:acad:2::/64
+dns-server 2001:db8:acad:1::10
+domain-name cisco.com
+
+ip dhcp pool Students
+default-router 10.0.0.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.0.0 255.255.240.0
+
+ip dhcp pool Students2
+default-router 10.10.0.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.0.0 255.255.240.0
+
+ip dhcp pool DCenter
+default-router 10.0.16.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.16.0 255.255.254.0
+
+ip dhcp pool DCenter2
+default-router 10.10.16.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.16.0 255.255.254.0
+
+ip dhcp pool Faculty
+default-router 10.0.18.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.18.0 255.255.254.0
+
+ip dhcp pool Faculty2
+default-router 10.10.18.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.18.0 255.255.254.0
+
+ip dhcp pool ITSupp
+default-router 10.0.24.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.24.0 255.255.255.0
+
+ip dhcp pool ITSupp2
+default-router 10.10.24.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.24.0 255.255.255.0
+
+int g0/0/0
+description Core1 to Cable_Modem0
+ip address 201.201.201.129 255.255.255.248
+ip nat outside
+no shutdown
+
+int g0/0/1
+description Link_Up
+no shutdown
+
+int g0/0/1.99
+description Management
+encapsulation dot1q 99
+ip address 192.168.99.1 255.255.255.0
+ip nat inside
+
+int g0/0/1.100
+description Students
+encapsulation dot1q 100
+ip address 10.0.0.1 255.255.240.0
+ipv6 address 2001:db8:acad:1::1/64
+ipv6 nd managed-config-flag
+ipv6 dhcp server Students_v6
+ip nat inside
+
+int g0/0/1.200
+description DCenter
+encapsulation dot1q 200
+ip address 10.0.16.1 255.255.254.0
+ip nat inside
+
+int g0/0/1.300
+description Faculty
+encapsulation dot1q 300
+ip address 10.0.18.1 255.255.254.0
+ip nat inside
+
+int g0/0/1.600
+description ITSupp
+encapsulation dot1q 600
+ip address 10.0.24.1 255.255.255.0
+ip nat inside
+
+exit
+access-list 1 permit 10.0.0.0 0.255.255.255
+access-list 1 permit 192.168.99.0 0.0.0.255
+
+ip route 0.0.0.0 0.0.0.0 201.201.201.130
+
+router ospf 10
+router-id 3.3.3.3
+network 10.0.0.0 0.0.15.255 area 0
+network 10.0.16.0 0.0.1.255 area 0
+network 10.0.18.0 0.0.1.255 area 0
+network 10.0.24.0 0.0.0.255 area 0
+network 192.168.99.0 0.0.0.255 area 0
+
+ipv6 router ospf 10
+router-id 3.3.3.3
+
+int g0/0/1.100
+ipv6 ospf 10 area 0
+
+ip nat inside source list 1 interface g0/0/0 overload</code></pre>
+        </div>
+        <p class="credential-note">Passwords and secrets are masked in this public portfolio copy.</p>
+      </section>
+
+      <aside class="review-note" aria-labelledby="note-title">
+        <p class="eyebrow">Review note</p>
+        <h2 id="note-title">What to verify</h2>
+        <p>The DHCPv6 pools advertise 2001:db8:acad:1::10 as DNS, but that address is not assigned in this configuration. Assign it to a reachable DNS server or advertise the IPv6 address actually in use.</p>
+      </aside>
+
+      <nav class="device-pagination" aria-label="Previous and next device"><span class="device-nav-spacer"></span><a class="device-nav-link next" href="core2.html"><span>Next device</span><strong>Core2</strong></a></nav>
+    </main>
+    
+    <footer>
+      <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

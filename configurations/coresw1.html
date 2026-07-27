@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CoreSW1 Cisco Packet Tracer configuration for Carlo Luigi Gavieta's enterprise topology.">
+  <title>CoreSW1 configuration | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#configuration">Skip to configuration</a>
+    
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <nav aria-label="Configuration navigation">
+        <a  href="index.html">All devices</a>
+        <a href="../index.html#work">Project</a>
+        <a href="../index.html#address-plan">IP plan</a>
+      </nav>
+    </header>
+    <main>
+      <section class="device-hero">
+        <div>
+          <p class="eyebrow">Core switching / 05 of 11</p>
+          <h1>CoreSW1</h1>
+          <p class="device-role">Secondary STP root</p>
+        </div>
+        <p class="device-summary">VTP server, VLAN database, LACP EtherChannel, routed-edge trunks, and redundant access-switch uplinks.</p>
+      </section>
+
+      <section class="config-section" id="configuration" aria-labelledby="config-title">
+        <div class="config-heading">
+          <div>
+            <p class="eyebrow">Cisco IOS</p>
+            <h2 id="config-title">Device-only configuration</h2>
+          </div>
+          <button class="copy-button" type="button" data-copy-config>Copy configuration</button>
+        </div>
+        <div class="code-window">
+          <div class="code-bar"><span></span><span></span><span></span><small>coresw1.cfg</small></div>
+          <pre><code id="device-config">hostname CoreSW1
+
+vtp domain Tamaraw
+vtp mode server
+vtp password &lt;REDACTED&gt;
+vtp version 2
+
+vlan 99
+name Management
+vlan 100
+name Students
+vlan 200
+name DCenter
+vlan 300
+name Faculty
+vlan 600
+name ITSupp
+
+int g0/1
+description CoreSW1 to Core1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int f0/1
+description CoreSW1 to PC_HR
+switchport mode access
+switchport access vlan 300
+
+int range f0/10-11
+description Etherchannel CoreSW1 to CoreSW2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+channel-group 1 mode active
+
+int port-channel 1
+description Etherchannel CoreSW1 to CoreSW2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+no shutdown
+
+int g0/2
+description CoreSW1 to S2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int f0/24
+description CoreSW1 to S3
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+spanning-tree vlan 99,100,200,300,600 root secondary</code></pre>
+        </div>
+        <p class="credential-note">Passwords and secrets are masked in this public portfolio copy.</p>
+      </section>
+
+      <aside class="review-note" aria-labelledby="note-title">
+        <p class="eyebrow">Review note</p>
+        <h2 id="note-title">What to verify</h2>
+        <p>Confirm the exact switch model with show interfaces status. The supplied F0/x and G0/x names fit a 3560-24PS; a 3650-24PS normally uses Gi1/0/x. On fixed 802.1Q models, omit the trunk encapsulation command if it is rejected.</p>
+      </aside>
+
+      <nav class="device-pagination" aria-label="Previous and next device"><a class="device-nav-link previous" href="isprouter.html"><span>Previous device</span><strong>ISPRouter</strong></a><a class="device-nav-link next" href="coresw2.html"><span>Next device</span><strong>CoreSW2</strong></a></nav>
+    </main>
+    
+    <footer>
+      <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

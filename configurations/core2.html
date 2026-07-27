@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Core2 Cisco Packet Tracer configuration for Carlo Luigi Gavieta's enterprise topology.">
+  <title>Core2 configuration | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#configuration">Skip to configuration</a>
+    
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <nav aria-label="Configuration navigation">
+        <a  href="index.html">All devices</a>
+        <a href="../index.html#work">Project</a>
+        <a href="../index.html#address-plan">IP plan</a>
+      </nav>
+    </header>
+    <main>
+      <section class="device-hero">
+        <div>
+          <p class="eyebrow">Core routing / 02 of 11</p>
+          <h1>Core2</h1>
+          <p class="device-role">Secondary campus and FEU edge</p>
+        </div>
+        <p class="device-summary">Campus subinterfaces, the FEU serial transit, OSPF default propagation, OSPFv3, NAT overload, and the DSL WAN exit.</p>
+      </section>
+
+      <section class="config-section" id="configuration" aria-labelledby="config-title">
+        <div class="config-heading">
+          <div>
+            <p class="eyebrow">Cisco IOS</p>
+            <h2 id="config-title">Device-only configuration</h2>
+          </div>
+          <button class="copy-button" type="button" data-copy-config>Copy configuration</button>
+        </div>
+        <div class="code-window">
+          <div class="code-bar"><span></span><span></span><span></span><small>core2.cfg</small></div>
+          <pre><code id="device-config">hostname Core2
+
+ipv6 unicast-routing
+
+access-list 1 permit 10.0.0.0 0.255.255.255
+access-list 1 permit 192.168.99.0 0.0.0.255
+
+int g0/0/0
+description Core2 to DSL_Modem0
+ip address 202.202.202.193 255.255.255.248
+ip nat outside
+no shutdown
+
+int s0/2/0
+clock rate 64000
+description Core2 to FEURouter
+ip address 10.255.255.1 255.255.255.252
+ipv6 address 2001:db8:acad:ff::1/64
+ip nat inside
+no shutdown
+
+int g0/0/1
+description Core2 to CoreSW2
+no shutdown
+
+int g0/0/1.99
+description Management
+encapsulation dot1q 99
+ip address 192.168.99.2 255.255.255.0
+ip nat inside
+
+int g0/0/1.100
+description Students
+encapsulation dot1q 100
+ip address 10.0.0.2 255.255.240.0
+ipv6 address 2001:db8:acad:1::2/64
+ip nat inside
+
+int g0/0/1.200
+description DCenter
+encapsulation dot1q 200
+ip address 10.0.16.2 255.255.254.0
+ip nat inside
+
+int g0/0/1.300
+description Faculty
+encapsulation dot1q 300
+ip address 10.0.18.2 255.255.254.0
+ip nat inside
+
+int g0/0/1.600
+description ITSupp
+encapsulation dot1q 600
+ip address 10.0.24.2 255.255.255.0
+ip nat inside
+
+exit
+ip nat inside source list 1 interface g0/0/0 overload
+ip route 0.0.0.0 0.0.0.0 202.202.202.194
+
+router ospf 10
+default-information originate
+router-id 1.1.1.1
+network 10.0.0.0 0.0.15.255 area 0
+network 10.0.16.0 0.0.1.255 area 0
+network 10.0.18.0 0.0.1.255 area 0
+network 10.0.24.0 0.0.0.255 area 0
+network 192.168.99.0 0.0.0.255 area 0
+network 10.255.255.0 0.0.0.3 area 0
+
+ipv6 router ospf 10
+router-id 1.1.1.1
+
+int g0/0/1.100
+ipv6 ospf 10 area 0
+
+int s0/2/0
+ipv6 ospf 10 area 0</code></pre>
+        </div>
+        <p class="credential-note">Passwords and secrets are masked in this public portfolio copy.</p>
+      </section>
+
+      <aside class="review-note" aria-labelledby="note-title">
+        <p class="eyebrow">Review note</p>
+        <h2 id="note-title">What to verify</h2>
+        <p>The static default route supports default-information originate. During failover testing, confirm the intended default route and NAT exit are selected.</p>
+      </aside>
+
+      <nav class="device-pagination" aria-label="Previous and next device"><a class="device-nav-link previous" href="core1.html"><span>Previous device</span><strong>Core1</strong></a><a class="device-nav-link next" href="feurouter.html"><span>Next device</span><strong>FEURouter</strong></a></nav>
+    </main>
+    
+    <footer>
+      <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

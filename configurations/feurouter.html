@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FEURouter Cisco Packet Tracer configuration for Carlo Luigi Gavieta's enterprise topology.">
+  <title>FEURouter configuration | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#configuration">Skip to configuration</a>
+    
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <nav aria-label="Configuration navigation">
+        <a  href="index.html">All devices</a>
+        <a href="../index.html#work">Project</a>
+        <a href="../index.html#address-plan">IP plan</a>
+      </nav>
+    </header>
+    <main>
+      <section class="device-hero">
+        <div>
+          <p class="eyebrow">Branch routing / 03 of 11</p>
+          <h1>FEURouter</h1>
+          <p class="device-role">FEU branch gateway</p>
+        </div>
+        <p class="device-summary">Router-on-a-stick gateways for the FEU VLANs, centralized DHCP relays, OSPF, OSPFv3, and the serial campus transit.</p>
+      </section>
+
+      <section class="config-section" id="configuration" aria-labelledby="config-title">
+        <div class="config-heading">
+          <div>
+            <p class="eyebrow">Cisco IOS</p>
+            <h2 id="config-title">Device-only configuration</h2>
+          </div>
+          <button class="copy-button" type="button" data-copy-config>Copy configuration</button>
+        </div>
+        <div class="code-window">
+          <div class="code-bar"><span></span><span></span><span></span><small>feurouter.cfg</small></div>
+          <pre><code id="device-config">hostname FEURouter
+
+ipv6 unicast-routing
+
+int s0/2/0
+description FEURouter to Core2
+ip address 10.255.255.2 255.255.255.252
+ipv6 address 2001:db8:acad:ff::2/64
+no shutdown
+
+int g0/0/0
+description FEURouter to S6
+no shutdown
+
+int g0/0/0.99
+description Management
+encapsulation dot1q 99
+ip address 10.10.99.1 255.255.255.0
+
+int g0/0/0.100
+description Students2
+encapsulation dot1q 100
+ip address 10.10.0.1 255.255.240.0
+ip helper-address 10.0.0.1
+ipv6 address 2001:db8:acad:2::1/64
+ipv6 nd managed-config-flag
+ipv6 dhcp relay destination 2001:db8:acad:1::1
+
+int g0/0/0.200
+description DCenter2
+encapsulation dot1q 200
+ip address 10.10.16.1 255.255.254.0
+ip helper-address 10.0.16.1
+
+int g0/0/0.300
+description Faculty2
+encapsulation dot1q 300
+ip address 10.10.18.1 255.255.254.0
+ip helper-address 10.0.18.1
+
+int g0/0/0.600
+description ITSupp2
+encapsulation dot1q 600
+ip address 10.10.24.1 255.255.255.0
+ip helper-address 10.0.24.1
+
+router ospf 10
+router-id 2.2.2.2
+network 10.10.0.0 0.0.15.255 area 0
+network 10.10.16.0 0.0.1.255 area 0
+network 10.10.18.0 0.0.1.255 area 0
+network 10.10.24.0 0.0.0.255 area 0
+network 10.255.255.0 0.0.0.3 area 0
+network 10.10.99.0 0.0.0.255 area 0
+
+ipv6 router ospf 10
+router-id 2.2.2.2
+
+int g0/0/0.100
+ipv6 ospf 10 area 0
+
+int s0/2/0
+ipv6 ospf 10 area 0</code></pre>
+        </div>
+        <p class="credential-note">Passwords and secrets are masked in this public portfolio copy.</p>
+      </section>
+
+      <aside class="review-note" aria-labelledby="note-title">
+        <p class="eyebrow">Review note</p>
+        <h2 id="note-title">What to verify</h2>
+        <p>The IPv6 relay target is reachable through OSPFv3. Some IOS variants also require an outgoing interface on the relay command; verify the accepted Packet Tracer syntax.</p>
+      </aside>
+
+      <nav class="device-pagination" aria-label="Previous and next device"><a class="device-nav-link previous" href="core2.html"><span>Previous device</span><strong>Core2</strong></a><a class="device-nav-link next" href="isprouter.html"><span>Next device</span><strong>ISPRouter</strong></a></nav>
+    </main>
+    
+    <footer>
+      <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

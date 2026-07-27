@@ -1,0 +1,646 @@
+------------------------------------------------
+Core1
+------------------------------------------------
+
+hostname Core1
+service password-encryption
+ip domain-name cisco.com
+enable password <REDACTED>
+username admin secret <REDACTED>
+crypto key generate rsa general-keys modulus 1024
+line console 0
+password <REDACTED>
+login local
+line vty 0 4
+password <REDACTED>
+login local
+transport input ssh
+
+ip dhcp excluded-address 10.0.0.1 10.0.0.2
+ip dhcp excluded-address 10.0.0.3
+ip dhcp excluded-address 10.10.0.1
+ip dhcp excluded-address 10.0.16.1 10.0.16.2
+ip dhcp excluded-address 10.10.16.1 10.10.16.10
+ip dhcp excluded-address 10.0.18.1 10.0.18.2
+ip dhcp excluded-address 10.10.18.1
+ip dhcp excluded-address 10.0.24.1 10.0.24.2
+ip dhcp excluded-address 10.10.24.1
+
+ipv6 unicast-routing
+ipv6 dhcp pool Students_v6
+address prefix 2001:db8:acad:1::/64
+dns-server 2001:db8:acad:1::10
+domain-name cisco.com
+
+ipv6 unicast-routing
+ipv6 dhcp pool Students2_v6
+address prefix 2001:db8:acad:2::/64
+dns-server 2001:db8:acad:1::10
+domain-name cisco.com
+
+ip dhcp pool Students
+default-router 10.0.0.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.0.0 255.255.240.0
+
+ip dhcp pool Students2
+default-router 10.10.0.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.0.0 255.255.240.0
+
+ip dhcp pool DCenter
+default-router 10.0.16.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.16.0 255.255.254.0
+
+ip dhcp pool DCenter2
+default-router 10.10.16.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.16.0 255.255.254.0
+
+ip dhcp pool Faculty
+default-router 10.0.18.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.18.0 255.255.254.0
+
+ip dhcp pool Faculty2
+default-router 10.10.18.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.18.0 255.255.254.0
+
+ip dhcp pool ITSupp
+default-router 10.0.24.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.0.24.0 255.255.255.0
+
+ip dhcp pool ITSupp2
+default-router 10.10.24.1
+dns-server 10.10.16.10
+domain-name cisco.com
+network 10.10.24.0 255.255.255.0
+
+int g0/0/0
+description Core1 to Cable_Modem0
+ip address 201.201.201.129 255.255.255.248
+ip nat outside
+no shutdown
+
+int g0/0/1
+description Link_Up
+no shutdown
+
+int g0/0/1.99
+description Management
+encapsulation dot1q 99
+ip address 192.168.99.1 255.255.255.0
+ip nat inside
+
+int g0/0/1.100
+description Students
+encapsulation dot1q 100
+ip address 10.0.0.1 255.255.240.0
+ipv6 address 2001:db8:acad:1::1/64
+ipv6 nd managed-config-flag
+ipv6 dhcp server Students_v6
+ip nat inside
+
+int g0/0/1.200
+description DCenter
+encapsulation dot1q 200
+ip address 10.0.16.1 255.255.254.0
+ip nat inside
+
+int g0/0/1.300
+description Faculty
+encapsulation dot1q 300
+ip address 10.0.18.1 255.255.254.0
+ip nat inside
+
+int g0/0/1.600
+description ITSupp
+encapsulation dot1q 600
+ip address 10.0.24.1 255.255.255.0
+ip nat inside
+
+exit
+access-list 1 permit 10.0.0.0 0.255.255.255
+access-list 1 permit 192.168.99.0 0.0.0.255
+
+ip route 0.0.0.0 0.0.0.0 201.201.201.130
+
+router ospf 10
+router-id 3.3.3.3
+network 10.0.0.0 0.0.15.255 area 0
+network 10.0.16.0 0.0.1.255 area 0
+network 10.0.18.0 0.0.1.255 area 0
+network 10.0.24.0 0.0.0.255 area 0
+network 192.168.99.0 0.0.0.255 area 0
+
+ipv6 router ospf 10
+router-id 3.3.3.3
+
+int g0/0/1.100
+ipv6 ospf 10 area 0
+
+ip nat inside source list 1 interface g0/0/0 overload
+
+------------------------------------------------
+Core2
+------------------------------------------------
+
+hostname Core2
+
+ipv6 unicast-routing
+
+access-list 1 permit 10.0.0.0 0.255.255.255
+access-list 1 permit 192.168.99.0 0.0.0.255
+
+int g0/0/0
+description Core2 to DSL_Modem0
+ip address 202.202.202.193 255.255.255.248
+ip nat outside
+no shutdown
+
+int s0/2/0
+clock rate 64000
+description Core2 to FEURouter
+ip address 10.255.255.1 255.255.255.252
+ipv6 address 2001:db8:acad:ff::1/64
+ip nat inside
+no shutdown
+
+int g0/0/1
+description Core2 to CoreSW2
+no shutdown
+
+int g0/0/1.99
+description Management
+encapsulation dot1q 99
+ip address 192.168.99.2 255.255.255.0
+ip nat inside
+
+int g0/0/1.100
+description Students
+encapsulation dot1q 100
+ip address 10.0.0.2 255.255.240.0
+ipv6 address 2001:db8:acad:1::2/64
+ip nat inside
+
+int g0/0/1.200
+description DCenter
+encapsulation dot1q 200
+ip address 10.0.16.2 255.255.254.0
+ip nat inside
+
+int g0/0/1.300
+description Faculty
+encapsulation dot1q 300
+ip address 10.0.18.2 255.255.254.0
+ip nat inside
+
+int g0/0/1.600
+description ITSupp
+encapsulation dot1q 600
+ip address 10.0.24.2 255.255.255.0
+ip nat inside
+
+exit
+ip nat inside source list 1 interface g0/0/0 overload
+ip route 0.0.0.0 0.0.0.0 202.202.202.194
+
+router ospf 10
+default-information originate
+router-id 1.1.1.1
+network 10.0.0.0 0.0.15.255 area 0
+network 10.0.16.0 0.0.1.255 area 0
+network 10.0.18.0 0.0.1.255 area 0
+network 10.0.24.0 0.0.0.255 area 0
+network 192.168.99.0 0.0.0.255 area 0
+network 10.255.255.0 0.0.0.3 area 0
+
+ipv6 router ospf 10
+router-id 1.1.1.1
+
+int g0/0/1.100
+ipv6 ospf 10 area 0
+
+int s0/2/0
+ipv6 ospf 10 area 0
+
+------------------------------------------------
+FEURouter
+------------------------------------------------
+
+hostname FEURouter
+
+ipv6 unicast-routing
+
+int s0/2/0
+description FEURouter to Core2
+ip address 10.255.255.2 255.255.255.252
+ipv6 address 2001:db8:acad:ff::2/64
+no shutdown
+
+int g0/0/0
+description FEURouter to S6
+no shutdown
+
+int g0/0/0.99
+description Management
+encapsulation dot1q 99
+ip address 10.10.99.1 255.255.255.0
+
+int g0/0/0.100
+description Students2
+encapsulation dot1q 100
+ip address 10.10.0.1 255.255.240.0
+ip helper-address 10.0.0.1
+ipv6 address 2001:db8:acad:2::1/64
+ipv6 nd managed-config-flag
+ipv6 dhcp relay destination 2001:db8:acad:1::1
+
+int g0/0/0.200
+description DCenter2
+encapsulation dot1q 200
+ip address 10.10.16.1 255.255.254.0
+ip helper-address 10.0.16.1
+
+int g0/0/0.300
+description Faculty2
+encapsulation dot1q 300
+ip address 10.10.18.1 255.255.254.0
+ip helper-address 10.0.18.1
+
+int g0/0/0.600
+description ITSupp2
+encapsulation dot1q 600
+ip address 10.10.24.1 255.255.255.0
+ip helper-address 10.0.24.1
+
+router ospf 10
+router-id 2.2.2.2
+network 10.10.0.0 0.0.15.255 area 0
+network 10.10.16.0 0.0.1.255 area 0
+network 10.10.18.0 0.0.1.255 area 0
+network 10.10.24.0 0.0.0.255 area 0
+network 10.255.255.0 0.0.0.3 area 0
+network 10.10.99.0 0.0.0.255 area 0
+
+ipv6 router ospf 10
+router-id 2.2.2.2
+
+int g0/0/0.100
+ipv6 ospf 10 area 0
+
+int s0/2/0
+ipv6 ospf 10 area 0
+
+------------------------------------------------
+ISPRouter
+------------------------------------------------
+
+hostname ISPRouter
+
+int f0/1
+description ISPRouter to Cloud-PT_Core1
+ip address 201.201.201.130 255.255.255.248
+no shutdown
+
+int f0/0
+description ISPRouter to Cloud-PT_Core2
+ip address 202.202.202.194 255.255.255.248
+no shutdown
+
+int e0/3/0
+description ISPRouter to ISP2_DNS_Server
+ip address 201.201.201.137 255.255.255.248
+no shutdown
+
+int e0/1/0
+description ISPRouter to TFTPServer
+ip address 120.98.52.49 255.255.255.248
+no shutdown
+
+int f1/1
+description ISPRouter to WebServer_cisco.com
+ip address 122.5.128.25 255.255.255.248
+no shutdown
+
+int f1/0
+description ISPRouter to ISP3_DNS_Server
+ip address 203.203.203.2 255.255.255.248
+no shutdown
+
+------------------------------------------------
+CoreSW1
+------------------------------------------------
+
+hostname CoreSW1
+
+vtp domain Tamaraw
+vtp mode server
+vtp password <REDACTED>
+vtp version 2
+
+vlan 99
+name Management
+vlan 100
+name Students
+vlan 200
+name DCenter
+vlan 300
+name Faculty
+vlan 600
+name ITSupp
+
+int g0/1
+description CoreSW1 to Core1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int f0/1
+description CoreSW1 to PC_HR
+switchport mode access
+switchport access vlan 300
+
+int range f0/10-11
+description Etherchannel CoreSW1 to CoreSW2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+channel-group 1 mode active
+
+int port-channel 1
+description Etherchannel CoreSW1 to CoreSW2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+no shutdown
+
+int g0/2
+description CoreSW1 to S2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int f0/24
+description CoreSW1 to S3
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+spanning-tree vlan 99,100,200,300,600 root secondary
+
+------------------------------------------------
+CoreSW2
+------------------------------------------------
+
+hostname CoreSW2
+
+vtp domain Tamaraw
+vtp mode server
+vtp password <REDACTED>
+vtp version 2
+
+vlan 99
+name Management
+vlan 100
+name Students
+vlan 200
+name DCenter
+vlan 300
+name Faculty
+vlan 600
+name ITSupp
+
+interface f0/1
+description CoreSW2 to HomeRouterPT
+switchport mode access
+switchport access vlan 100
+spanning-tree portfast
+
+int range f0/10-11
+description Etherchannel CoreSW2 to CoreSW1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+channel-group 1 mode active
+
+int port-channel 1
+description Etherchannel CoreSW1 to CoreSW2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+no shutdown
+
+int f0/24
+description CoreSW2 to S3
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int g0/1
+description CoreSW2 to Core2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int g0/2
+description CoreSW2 to S4
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+spanning-tree vlan 99,100,200,300,600 root primary
+
+------------------------------------------------
+S2
+------------------------------------------------
+
+hostname S2
+
+vtp domain Tamaraw
+vtp mode client
+vtp password <REDACTED>
+vtp version 2
+
+int g0/2
+description S2 to CoreS1
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int g0/1
+description S2 to S3
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int range f0/20, f0/24
+description S2 to ITSupp PC17-18
+switchport mode access
+switchport access vlan 600
+
+int f0/2
+description S2 to FTPServer
+switchport mode access
+switchport access vlan 200
+
+int f0/23
+description S2 to S5
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+------------------------------------------------
+S3
+------------------------------------------------
+
+hostname S3
+
+vtp domain Tamaraw
+vtp mode client
+vtp password <REDACTED>
+vtp version 2
+
+int f0/1
+description S3 to PC4
+switchport mode access
+switchport access vlan 100
+
+int f0/2
+description S3 to S4
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int f0/24
+description S3 to CoreSW2
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int g0/1
+description S3 to S2
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int g0/2
+description S3 to CoreSW1
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+------------------------------------------------
+S4
+------------------------------------------------
+
+hostname S4
+
+vtp domain Tamaraw
+vtp mode client
+vtp password <REDACTED>
+vtp version 2
+
+int g0/1
+description S4 to CoreSW2
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int f0/3
+description S4 to S3
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int range f0/4-9
+description S4 to Faculty_PCs
+switchport mode access
+switchport access vlan 300
+
+int range f0/10-15
+description S4 to ITSupp_PCs
+switchport mode access
+switchport access vlan 600
+
+int range f0/20-24
+description S4 to Students_PCs
+switchport mode access
+switchport access vlan 100
+
+------------------------------------------------
+S5
+------------------------------------------------
+
+hostname S5
+
+vtp domain Tamaraw
+vtp mode transparent
+vtp password <REDACTED>
+vtp version 2
+
+vlan 99
+name Management
+vlan 100
+name Students
+vlan 200
+name DCenter
+vlan 300
+name Faculty
+vlan 600
+name ITSupp
+
+int g0/1
+description S5 to S2
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int range f0/1-12
+description S5 to Student PC1-12
+switchport mode access
+switchport access vlan 100
+
+------------------------------------------------
+S6
+------------------------------------------------
+
+hostname S6
+
+vtp domain Tamaraw
+vtp mode transparent
+vtp password <REDACTED>
+vtp version 2
+
+vlan 99
+name Management
+vlan 100
+name Students
+vlan 200
+name DCenter
+vlan 300
+name Faculty
+vlan 600
+name ITSupp
+
+ip default-gateway 10.10.99.1
+
+interface vlan 99
+description Management
+ip address 10.10.99.2 255.255.255.0
+no shutdown
+
+int g0/2
+description S6 to FEURouter
+switchport mode trunk
+switchport trunk allowed vlan 99,100,200,300,600
+
+int f0/23
+description S6 to FTPServer_TFTP_MailServer
+switchport mode access
+switchport access vlan 200
+
+int f0/24
+description Students
+switchport mode access
+switchport access vlan 100
