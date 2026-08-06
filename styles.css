@@ -374,6 +374,13 @@ a:focus-visible,
   font-size: 17px;
 }
 
+.configuration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .configuration-preview {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -762,6 +769,7 @@ footer a {
   .layer-list article { grid-template-columns: 44px 1fr; gap: 12px; }
   .layer-list p, .tech-line { grid-column: 2; margin-top: 0; }
   .proof-grid { grid-template-columns: 1fr; }
+  .configuration-actions { align-items: stretch; flex-direction: column; }
   .address-actions { align-items: flex-start; flex-direction: column; }
   .closing-band { padding: 80px 16px; }
   .closing-band h2 { font-size: 36px; }
