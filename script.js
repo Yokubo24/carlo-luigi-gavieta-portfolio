@@ -23,6 +23,7 @@ const rows = document.querySelector("#address-rows");
 const filterButtons = [...document.querySelectorAll(".segment")];
 
 function renderAddresses(filter = "all") {
+  if (!rows) return;
   const visible = filter === "all" ? addresses : addresses.filter((address) => address.group === filter);
   rows.innerHTML = visible.map((address) => {
     const statusClass = address.status === "No overlap" || address.status === "Configured" ? "status-pass" : "status-check";
@@ -38,20 +39,22 @@ function renderAddresses(filter = "all") {
   }).join("");
 }
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle("active", selected);
-      item.setAttribute("aria-pressed", String(selected));
+if (rows) {
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      renderAddresses(button.dataset.filter);
     });
-    renderAddresses(button.dataset.filter);
   });
-});
 
-renderAddresses();
+  renderAddresses();
+}
 
-const revealTargets = document.querySelectorAll(".section-heading, .topology-figure, .project-facts, .layer-list, .address-table-wrap, .proof-grid");
+const revealTargets = document.querySelectorAll(".section-heading, .topology-figure, .project-facts, .layer-list, .address-table-wrap, .proof-grid, .project-grid, .content-grid, .process-list, .contact-options, .resume-sheet");
 revealTargets.forEach((target) => target.classList.add("reveal"));
 
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -67,4 +70,9 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   revealTargets.forEach((target) => observer.observe(target));
 } else {
   revealTargets.forEach((target) => target.classList.add("visible"));
+}
+
+const printButton = document.querySelector("#print-resume");
+if (printButton) {
+  printButton.addEventListener("click", () => window.print());
 }

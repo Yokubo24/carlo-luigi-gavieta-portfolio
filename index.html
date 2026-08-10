@@ -8,17 +8,17 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#work">Skip to project</a>
+  <a class="skip-link" href="#projects">Skip to featured projects</a>
 
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
       <div class="availability"><span aria-hidden="true"></span>Open to opportunities</div>
       <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#address-plan">Address plan</a>
-        <a href="configurations/index.html">Configurations</a>
+        <a href="#projects">Projects</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact</a>
+        <a href="resume.html">Resume</a>
       </div>
     </nav>
   </header>
@@ -33,30 +33,72 @@
         <div class="network-link link-e"><span></span></div>
         <div class="network-link link-f"><span></span></div>
 
-        <div class="network-node node-core1"><b>Core1</b><small>201.201.201.129</small></div>
-        <div class="network-node node-core2"><b>Core2</b><small>202.202.202.193</small></div>
-        <div class="network-node node-campus"><b>Campus</b><small>5 VLANs</small></div>
-        <div class="network-node node-feu"><b>FEU Site</b><small>10.10.0.0/16</small></div>
+        <div class="network-node node-core1"><b>OSPF</b><small>Area 0 routing</small></div>
+        <div class="network-node node-core2"><b>HSRP</b><small>Gateway resilience</small></div>
+        <div class="network-node node-campus"><b>Switching</b><small>Campus VLANs</small></div>
+        <div class="network-node node-feu"><b>Security</b><small>ACL + NAT</small></div>
         <div class="network-node node-isp"><b>ISP Edge</b><small>Dual WAN</small></div>
-        <div class="network-node node-services"><b>Services</b><small>DNS HTTP TFTP</small></div>
+        <div class="network-node node-services"><b>Services</b><small>DNS / HTTP / TFTP</small></div>
       </div>
 
       <div class="hero-content">
-        <p class="eyebrow">Network systems portfolio</p>
+        <p class="eyebrow">Network engineering portfolio</p>
         <h1 id="hero-title"><span>Carlo Luigi</span><span>Gavieta</span></h1>
-        <p class="hero-role">Enterprise networking and infrastructure</p>
-        <p class="hero-copy">I design, configure, and validate routed campus networks with deliberate IP planning, resilient switching, dual-stack routing, and working application services.</p>
+        <p class="hero-role">Network engineering and infrastructure</p>
+        <p class="hero-copy">I am a network engineering learner who builds resilient Cisco Packet Tracer environments from the access layer to the ISP edge. I turn topology ideas into configured, documented, and tested systems.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore the topology</a>
-          <a class="button button-quiet" href="downloads/enterprise_topology_ip_address_plan.xlsx" download>Download IP plan</a>
+          <a class="button button-primary" href="#projects">View featured projects</a>
+          <a class="button button-quiet" href="about.html">About me</a>
         </div>
       </div>
 
       <div class="hero-stats" aria-label="Project summary">
-        <div><strong>17</strong><span>IPv4 subnets</span></div>
-        <div><strong>5</strong><span>VLANs per site</span></div>
-        <div><strong>IPv4 + IPv6</strong><span>Dual-stack design</span></div>
+        <div><strong>2</strong><span>Featured network projects</span></div>
+        <div><strong>4</strong><span>Network layers designed</span></div>
+        <div><strong>IPv4 + IPv6</strong><span>Addressing experience</span></div>
         <div><strong>0</strong><span>Address overlaps</span></div>
+      </div>
+    </section>
+
+    <section class="featured-band" id="projects" aria-labelledby="featured-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">Featured work</p>
+        <h2 id="featured-title">Networks designed to be understood and tested.</h2>
+        <p>Each project includes the topology, addressing decisions, device configurations, and the verification work behind the final result.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <a class="project-card-media" href="enterprise-project.html" aria-label="View Enterprise Campus Topology case study">
+            <img src="assets/enterprise-topology.png" alt="Complete multi-site Enterprise Campus topology in Cisco Packet Tracer">
+          </a>
+          <div class="project-card-body">
+            <span class="project-number">Project 01</span>
+            <h3>Enterprise Campus Topology</h3>
+            <p>A multi-site campus connecting core, distribution, access, wireless, branch, data-center, and public ISP services with IPv4 and IPv6.</p>
+            <div class="project-stack">OSPFv2 / OSPFv3 / EtherChannel / NAT</div>
+            <div class="project-card-actions">
+              <a class="button button-primary" href="enterprise-project.html">View case study</a>
+              <a class="text-link" href="downloads/enterprise_topology_ip_address_plan.xlsx" download>IP plan</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-card-media" href="ccie-project.html" aria-label="View CCIE-inspired Enterprise Network case study">
+            <img src="assets/ccie-enterprise-topology.png" alt="CCIE-inspired redundant enterprise network topology in Cisco Packet Tracer">
+          </a>
+          <div class="project-card-body">
+            <span class="project-number">Project 02</span>
+            <h3>CCIE-Inspired Enterprise Network</h3>
+            <p>A failure-aware design with dual ISPs, redundant core and distribution, HSRP, OSPF, independent ASA paths, VLAN segmentation, and tracked routing.</p>
+            <div class="project-stack">HSRP / OSPF / IP SLA / ASA / Rapid-PVST</div>
+            <div class="project-card-actions">
+              <a class="button button-primary" href="ccie-project.html">View case study</a>
+              <a class="text-link" href="downloads/ccie-device-configuration-pack.zip" download>Configurations</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -241,14 +283,14 @@ ip nat inside source list 1 interface g0/0/0 overload</code></pre>
     <section class="closing-band" aria-labelledby="closing-title">
       <p class="eyebrow">Next hop</p>
       <h2 id="closing-title">Building practical network systems, one verified path at a time.</h2>
-      <p>This portfolio starts with a complete enterprise topology and is ready to grow with future infrastructure, security, and automation projects.</p>
-      <a class="button button-light" href="downloads/enterprise_topology_ip_address_plan.xlsx" download>Get the project data</a>
+      <p>This portfolio brings together practical routing, switching, security, addressing, documentation, and verification work.</p>
+      <a class="button button-light" href="contact.html">Contact me</a>
     </section>
   </main>
 
   <footer>
     <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
-    <a href="#top">Back to top</a>
+    <span class="footer-links"><a href="about.html">About Me</a><a href="contact.html">Contact</a><a href="resume.html">Resume</a></span>
   </footer>
 
   <script src="script.js"></script>

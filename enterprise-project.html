@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enterprise Campus Topology case study by Carlo Luigi Gavieta, featuring Cisco Packet Tracer routing, switching, IPv4 and IPv6, NAT, services, and validation.">
+  <title>Enterprise Campus Topology | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to project</a>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <div class="availability"><span aria-hidden="true"></span>Open to opportunities</div>
+      <div class="nav-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact</a>
+        <a href="resume.html">Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="network-stage" aria-hidden="true">
+        <div class="network-link link-a"><span></span></div>
+        <div class="network-link link-b"><span></span></div>
+        <div class="network-link link-c"><span></span></div>
+        <div class="network-link link-d"><span></span></div>
+        <div class="network-link link-e"><span></span></div>
+        <div class="network-link link-f"><span></span></div>
+
+        <div class="network-node node-core1"><b>Core1</b><small>201.201.201.129</small></div>
+        <div class="network-node node-core2"><b>Core2</b><small>202.202.202.193</small></div>
+        <div class="network-node node-campus"><b>Campus</b><small>5 VLANs</small></div>
+        <div class="network-node node-feu"><b>FEU Site</b><small>10.10.0.0/16</small></div>
+        <div class="network-node node-isp"><b>ISP Edge</b><small>Dual WAN</small></div>
+        <div class="network-node node-services"><b>Services</b><small>DNS HTTP TFTP</small></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Project 01 / Enterprise campus</p>
+        <h1 id="hero-title"><span>Enterprise Campus</span><span>Topology</span></h1>
+        <p class="hero-role">Multi-site Packet Tracer network</p>
+        <p class="hero-copy">A documented campus environment spanning core, distribution, access, wireless, branch, data-center, and ISP services. The build combines deliberate addressing with working routing, NAT, and application tests.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">View project details</a>
+          <a class="button button-quiet" href="downloads/enterprise_topology_ip_address_plan.xlsx" download>Download IP plan</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="Project summary">
+        <div><strong>17</strong><span>IPv4 subnets</span></div>
+        <div><strong>5</strong><span>VLANs per site</span></div>
+        <div><strong>IPv4 + IPv6</strong><span>Dual-stack design</span></div>
+        <div><strong>0</strong><span>Address overlaps</span></div>
+      </div>
+    </section>
+
+    <section class="project-band" id="work" aria-labelledby="project-title">
+      <div class="section-heading">
+        <p class="eyebrow">Project overview</p>
+        <h2 id="project-title">From campus access to public services.</h2>
+        <p>A multi-site Packet Tracer build connecting core, distribution, access, wireless, data-center, branch, and public ISP services.</p>
+      </div>
+
+      <figure class="topology-figure">
+        <img src="assets/enterprise-topology.png" alt="Complete Cisco Packet Tracer enterprise topology showing core, distribution, access, wireless, data center, FEU branch, ISP links, and public servers">
+        <figcaption>
+          <span>Full enterprise Packet Tracer topology</span>
+          <span>Core / Distribution / Access / ISP</span>
+        </figcaption>
+      </figure>
+
+      <div class="project-facts">
+        <div>
+          <span>Routing</span>
+          <strong>OSPFv2, OSPFv3, static routes</strong>
+          <p>Area 0 routing connects the sites while IPv4 default routes forward public traffic to the cable and DSL gateways.</p>
+        </div>
+        <div>
+          <span>Services</span>
+          <strong>DNS, HTTP, FTP, TFTP, Mail</strong>
+          <p>Internal and public servers use static addressing, validated gateways, and end-to-end application tests.</p>
+        </div>
+        <div>
+          <span>Resilience</span>
+          <strong>EtherChannel, STP, dual WAN</strong>
+          <p>LACP trunks, a defined root bridge, and separate cable and DSL exits support a stronger campus design.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture-band" id="skills" aria-labelledby="architecture-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="architecture-title">Built from access port to public service</h2>
+      </div>
+
+      <div class="layer-list">
+        <article>
+          <span class="layer-number">01</span>
+          <h3>Campus switching</h3>
+          <p>VTP, 802.1Q trunks, access VLANs, LACP EtherChannel, port security, and deterministic spanning tree.</p>
+          <div class="tech-line">VLAN 99 / 100 / 200 / 300 / 600</div>
+        </article>
+        <article>
+          <span class="layer-number">02</span>
+          <h3>Enterprise routing</h3>
+          <p>Router-on-a-stick gateways, centralized DHCP, remote relays, OSPF, OSPFv3, routed serial transit, and static IPv4 default routes.</p>
+          <div class="tech-line">10.255.255.0/30 / 2001:db8:acad:ff::/64</div>
+        </article>
+        <article>
+          <span class="layer-number">03</span>
+          <h3>ISP and services</h3>
+          <p>Cloud-PT cable and DSL mappings connect the campus to public DNS, web, and TFTP services through separate WAN exits.</p>
+          <div class="tech-line">Coax7 to G8 / Modem4 to G9</div>
+        </article>
+        <article>
+          <span class="layer-number">04</span>
+          <h3>Routing and edge policy</h3>
+          <p>Standard ACLs identify translatable private networks, NAT overload provides PAT at both WAN edges, and static default routes support OSPF default-route propagation.</p>
+          <div class="tech-line">ACL 1 / ip route / NAT overload</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="configuration-band" id="configurations" aria-labelledby="configuration-title">
+      <div class="configuration-intro">
+        <p class="eyebrow">Running configurations</p>
+        <h2 id="configuration-title">Every device, separated and reviewable.</h2>
+        <p>Browse the exact Cisco IOS commands behind the topology, then download the project report covering 13 resolved problems, their fixes, and the final connectivity verification checklist.</p>
+        <div class="configuration-actions">
+          <a class="button button-primary" href="configurations/index.html">Browse device configurations</a>
+          <a class="button button-quiet" href="downloads/enterprise_topology_troubleshooting_and_resolution_report.docx" download>Download troubleshooting report</a>
+        </div>
+      </div>
+
+      <div class="configuration-preview" aria-label="Core1 configuration preview">
+        <div class="configuration-preview-bar">
+          <span>Core1</span>
+          <span>Primary campus edge</span>
+        </div>
+        <pre><code>hostname Core1
+
+ipv6 unicast-routing
+
+int g0/0/1.100
+ description Students
+ encapsulation dot1q 100
+ ip address 10.0.0.1 255.255.240.0
+ ipv6 address 2001:db8:acad:1::1/64
+
+router ospf 10
+ router-id 3.3.3.3
+
+access-list 1 permit 10.0.0.0 0.255.255.255
+ip route 0.0.0.0 0.0.0.0 201.201.201.130
+ip nat inside source list 1 interface g0/0/0 overload</code></pre>
+        <div class="configuration-preview-footer">
+          <span>11 devices</span>
+          <span>Passwords masked</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="address-band" id="address-plan" aria-labelledby="address-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">Address intelligence</p>
+        <h2 id="address-title">A plan you can audit</h2>
+        <p>The table below highlights representative networks. The downloadable workbook contains all 17 subnets, 32 static assignments, the IPv6 plan, and overlap validation.</p>
+      </div>
+
+      <div class="segmented-control" role="group" aria-label="Filter address plan">
+        <button type="button" class="segment active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="segment" data-filter="campus" aria-pressed="false">Main campus</button>
+        <button type="button" class="segment" data-filter="feu" aria-pressed="false">FEU site</button>
+        <button type="button" class="segment" data-filter="isp" aria-pressed="false">ISP</button>
+        <button type="button" class="segment" data-filter="ipv6" aria-pressed="false">IPv6</button>
+      </div>
+
+      <div class="address-table-wrap" tabindex="0" aria-label="Scrollable IP address plan">
+        <table class="address-table">
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th>Segment</th>
+              <th>Network / Prefix</th>
+              <th>Gateway</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="address-rows"></tbody>
+        </table>
+      </div>
+
+      <div class="address-actions">
+        <a class="button button-primary" href="downloads/enterprise_topology_ip_address_plan.xlsx" download>Download complete Excel plan</a>
+        <span>Updated with WAN, ISP services, FEU transit, static devices, and IPv6.</span>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-labelledby="proof-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">Validation</p>
+        <h2 id="proof-title">Configured is not finished until it is tested</h2>
+      </div>
+
+      <div class="proof-grid">
+        <article>
+          <span class="proof-status">Pass</span>
+          <h3>Layer 2</h3>
+          <p>VLAN propagation, allowed trunks, LACP members, and root-bridge placement.</p>
+          <code>show etherchannel summary</code>
+        </article>
+        <article>
+          <span class="proof-status">Pass</span>
+          <h3>Routing</h3>
+          <p>Full OSPF neighbors, remote-site routes, and static IPv4 default routes through both ISP gateways.</p>
+          <code>show ip route</code>
+        </article>
+        <article>
+          <span class="proof-status">Pass</span>
+          <h3>ACL and NAT/PAT</h3>
+          <p>ACL 1 selects the private source networks, and main and FEU clients reach public services through separate PAT addresses.</p>
+          <code>show access-lists</code>
+          <code>show ip nat translations</code>
+        </article>
+        <article>
+          <span class="proof-status">Pass</span>
+          <h3>Applications</h3>
+          <p>DNS resolution, web access, file transfer, configuration backup, and email exchange.</p>
+          <code>ping www.cisco.com</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing-band" aria-labelledby="closing-title">
+      <p class="eyebrow">Next hop</p>
+      <h2 id="closing-title">Building practical network systems, one verified path at a time.</h2>
+      <p>Explore the second project for a more failure-aware design using HSRP, IP SLA, dual firewalls, and dual ISP paths.</p>
+      <a class="button button-light" href="ccie-project.html">View the CCIE project</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+    <span class="footer-links"><a href="index.html">Home</a><a href="about.html">About Me</a><a href="contact.html">Contact</a><a href="resume.html">Resume</a></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

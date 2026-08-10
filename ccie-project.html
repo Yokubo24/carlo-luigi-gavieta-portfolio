@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CCIE-inspired Enterprise Network case study by Carlo Luigi Gavieta featuring OSPF, HSRP, IP SLA, dual ISPs, independent ASA paths, VLAN segmentation, and verified IP planning.">
+  <title>CCIE-Inspired Enterprise Network | Carlo Luigi Gavieta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to project</a>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Carlo Luigi Gavieta portfolio home">CLG.</a>
+      <div class="availability"><span aria-hidden="true"></span>Open to opportunities</div>
+      <div class="nav-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact</a>
+        <a href="resume.html">Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="network-stage" aria-hidden="true">
+        <div class="network-link link-a"><span></span></div>
+        <div class="network-link link-b"><span></span></div>
+        <div class="network-link link-c"><span></span></div>
+        <div class="network-link link-d"><span></span></div>
+        <div class="network-link link-e"><span></span></div>
+        <div class="network-link link-f"><span></span></div>
+        <div class="network-node node-core1"><b>Core1</b><small>10.255.10.2</small></div>
+        <div class="network-node node-core2"><b>Core2</b><small>10.255.10.3</small></div>
+        <div class="network-node node-campus"><b>HSRP</b><small>VLAN 910 VIP</small></div>
+        <div class="network-node node-feu"><b>ASA Paths</b><small>.4 / .5</small></div>
+        <div class="network-node node-isp"><b>ISP Edge</b><small>Dual provider</small></div>
+        <div class="network-node node-services"><b>PublicServer</b><small>209.165.200.226</small></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Project 02 / Resilient enterprise</p>
+        <h1 id="hero-title"><span>CCIE-Inspired</span><span>Enterprise Network</span></h1>
+        <p class="hero-role">Failure-aware routing, switching, and security</p>
+        <p class="hero-copy">A scalable Packet Tracer design built around redundant paths, deterministic gateways, segmented services, and secure defaults. Every routed subnet, physical port, and recovery path is documented for implementation and testing.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#overview">View the topology</a>
+          <a class="button button-quiet" href="downloads/ccie-enterprise-ip-address-plan.xlsx" download>Download IP plan</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="Project summary">
+        <div><strong>17</strong><span>IPv4 subnets</span></div>
+        <div><strong>8</strong><span>Infrastructure VLANs</span></div>
+        <div><strong>4</strong><span>Layer 3 switches</span></div>
+        <div><strong>0</strong><span>Address overlaps</span></div>
+      </div>
+    </section>
+
+    <section class="project-band" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <p class="eyebrow">Project overview</p>
+        <h2 id="overview-title">Redundancy from the ISP edge to the access layer.</h2>
+        <p>The topology combines two providers, two edge routers, an interconnected outside segment, two independent ASA paths, redundant core and distribution switches, and dual-homed access switches.</p>
+      </div>
+
+      <figure class="topology-figure topology-figure-compact">
+        <img src="assets/ccie-enterprise-topology.png" alt="CCIE-inspired Packet Tracer topology with dual ISPs, edge routers, ASA firewalls, core, distribution, access switches, servers, phones, and clients">
+        <figcaption>
+          <span>CCIE-inspired enterprise topology</span>
+          <span>Dual ISP / Security / Core / Distribution / Access</span>
+        </figcaption>
+      </figure>
+
+      <div class="project-facts">
+        <div>
+          <span>Routing</span>
+          <strong>OSPF, HSRP, IP SLA</strong>
+          <p>Point-to-point OSPF links provide dynamic reachability while tracked defaults prefer the local firewall and recover through the alternate path.</p>
+        </div>
+        <div>
+          <span>Security</span>
+          <strong>Dual ASA, NAT, guest ACL</strong>
+          <p>Independent ASA interfaces use unique addresses, dynamic PAT, ICMP inspection, and routed guest restrictions.</p>
+        </div>
+        <div>
+          <span>Resilience</span>
+          <strong>LACP, Rapid-PVST, dual ISP</strong>
+          <p>EtherChannels protect shared Layer 2 segments while aligned HSRP and spanning-tree roles keep forwarding predictable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture-band" aria-labelledby="architecture-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="architecture-title">Designed for failure, scale, and secure defaults.</h2>
+      </div>
+
+      <div class="layer-list">
+        <article>
+          <span class="layer-number">01</span>
+          <h3>Provider and edge</h3>
+          <p>Two ISR4331 provider paths meet tracked HSRP edge routers through separate public point-to-point networks.</p>
+          <div class="tech-line">198.51.100.0/30 / 192.0.2.0/30</div>
+        </article>
+        <article>
+          <span class="layer-number">02</span>
+          <h3>Firewall paths</h3>
+          <p>Packet Tracer rejects ASA stateful failover, so both ASAs are fully configured as independent paths with unique inside and outside addresses.</p>
+          <div class="tech-line">ASA1 .4 / ASA2 .5 / NAT per path</div>
+        </article>
+        <article>
+          <span class="layer-number">03</span>
+          <h3>Core and distribution</h3>
+          <p>Four Catalyst 3650 switches use Gi1/0/x interfaces, routed OSPF adjacencies, HSRP gateways, and aligned Rapid-PVST roots.</p>
+          <div class="tech-line">OSPF area 0 / HSRP / Gi1/0/1-24</div>
+        </article>
+        <article>
+          <span class="layer-number">04</span>
+          <h3>Access and services</h3>
+          <p>Users, servers, voice, guests, and management are separated with VLANs, DHCP relay, port security, DHCP snooping, and a blackhole native VLAN.</p>
+          <div class="tech-line">VLAN 10 / 20 / 30 / 40 / 99 / 999</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="configuration-band" aria-labelledby="configuration-title">
+      <div class="configuration-intro">
+        <p class="eyebrow">Implementation files</p>
+        <h2 id="configuration-title">Addressing and configurations move together.</h2>
+        <p>The downloadable workbook covers all 17 routed networks and overlap validation. The configuration pack separates all 20 implementation and verification files by device.</p>
+        <div class="configuration-actions">
+          <a class="button button-primary" href="downloads/ccie-device-configuration-pack.zip" download>Download configurations</a>
+          <a class="button button-quiet" href="downloads/ccie-enterprise-ip-address-plan.xlsx" download>Download IP plan</a>
+        </div>
+      </div>
+
+      <div class="configuration-preview" aria-label="Core1 CCIE project configuration preview">
+        <div class="configuration-preview-bar">
+          <span>Core1</span>
+          <span>Tracked firewall path A</span>
+        </div>
+        <pre><code>hostname Core1
+ip routing
+
+interface GigabitEthernet1/0/2
+ description OSPF_TO_DIST1_GI1/0/21
+ no switchport
+ ip address 10.255.0.1 255.255.255.252
+ ip ospf network point-to-point
+
+router ospf 10
+ router-id 10.255.255.1
+ default-information originate
+
+ip sla 11
+ icmp-echo 10.255.10.4 source-interface Vlan910
+ip route 0.0.0.0 0.0.0.0 10.255.10.4 track 11
+ip route 0.0.0.0 0.0.0.0 10.255.10.5 10</code></pre>
+        <div class="configuration-preview-footer">
+          <span>20 implementation files</span>
+          <span>Packet Tracer aligned</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="address-band" aria-labelledby="address-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">Address intelligence</p>
+        <h2 id="address-title">Representative networks from the final plan.</h2>
+        <p>The active ASA failover subnet was removed after simulator testing. VLAN 930 now carries the PublicServer through the Internet-Core EtherSwitch module SVI.</p>
+      </div>
+
+      <div class="address-table-wrap" tabindex="0" aria-label="Scrollable CCIE project IP address plan">
+        <table class="address-table">
+          <thead><tr><th>Scope</th><th>Segment</th><th>Network / Prefix</th><th>Gateway</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Campus</td><td>VLAN 10 Users</td><td>10.10.10.0/24</td><td>10.10.10.1</td><td><span class="status-pass">No overlap</span></td></tr>
+            <tr><td>Campus</td><td>VLAN 20 Servers</td><td>10.10.20.0/24</td><td>10.10.20.1</td><td><span class="status-pass">No overlap</span></td></tr>
+            <tr><td>Campus</td><td>VLAN 30 Voice</td><td>10.10.30.0/24</td><td>10.10.30.1</td><td><span class="status-pass">No overlap</span></td></tr>
+            <tr><td>Campus</td><td>VLAN 40 Guest</td><td>10.10.40.0/24</td><td>10.10.40.1</td><td><span class="status-pass">No overlap</span></td></tr>
+            <tr><td>Security</td><td>ASA inside transit</td><td>10.255.10.0/29</td><td>10.255.10.1</td><td><span class="status-pass">No overlap</span></td></tr>
+            <tr><td>Security</td><td>ASA outside transit</td><td>203.0.113.0/29</td><td>203.0.113.1</td><td><span class="status-pass">No overlap</span></td></tr>
+            <tr><td>Provider</td><td>ISP1 to EdgeR1</td><td>198.51.100.0/30</td><td>Point-to-point</td><td><span class="status-pass">No overlap</span></td></tr>
+            <tr><td>Public services</td><td>VLAN 930 PublicServer</td><td>209.165.200.224/30</td><td>209.165.200.225</td><td><span class="status-pass">No overlap</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="address-actions">
+        <a class="button button-primary" href="downloads/ccie-enterprise-ip-address-plan.xlsx" download>Download complete Excel plan</a>
+        <span>17 active subnets / 52 addressed interfaces / zero overlaps</span>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-labelledby="proof-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">Validation</p>
+        <h2 id="proof-title">The recovery path is part of the project.</h2>
+      </div>
+      <div class="proof-grid">
+        <article><span class="proof-status">Verify</span><h3>Layer 2</h3><p>Check VLANs, trunks, LACP state, DHCP snooping trust, and Rapid-PVST roots.</p><code>show etherchannel summary</code></article>
+        <article><span class="proof-status">Verify</span><h3>Routing</h3><p>Confirm five OSPF point-to-point adjacencies and learned campus routes.</p><code>show ip ospf neighbor</code></article>
+        <article><span class="proof-status">Verify</span><h3>Firewall paths</h3><p>Inspect both NAT tables, then shut one ASA inside link and confirm the core activates its floating default.</p><code>show track</code></article>
+        <article><span class="proof-status">Verify</span><h3>End to end</h3><p>Validate DHCP, DNS, internal services, guest isolation, and PublicServer reachability.</p><code>ping 209.165.200.226</code></article>
+      </div>
+    </section>
+
+    <section class="closing-band" aria-labelledby="closing-title">
+      <p class="eyebrow">Project complete</p>
+      <h2 id="closing-title">A stronger network is one whose failure behavior is understood.</h2>
+      <p>Return to the portfolio to compare this design with the multi-site Enterprise Campus project.</p>
+      <a class="button button-light" href="index.html#projects">View all projects</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>Carlo Luigi Gavieta | Network Engineering Portfolio</span>
+    <span class="footer-links"><a href="index.html">Home</a><a href="about.html">About Me</a><a href="contact.html">Contact</a><a href="resume.html">Resume</a></span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
