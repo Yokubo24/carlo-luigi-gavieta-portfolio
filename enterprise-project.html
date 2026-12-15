@@ -43,7 +43,7 @@
 
       <div class="hero-content">
         <p class="eyebrow">Project 01 / Enterprise campus</p>
-        <h1 id="hero-title"><span>Enterprise Campus</span><span>Topology</span></h1>
+        <h1 id="hero-title"><span>Enterprise Campus</span> <span>Topology</span></h1>
         <p class="hero-role">Multi-site Packet Tracer network</p>
         <p class="hero-copy">A documented campus environment spanning core, distribution, access, wireless, branch, data-center, and ISP services. The build combines deliberate addressing with working routing, NAT, and application tests.</p>
         <div class="hero-actions">
@@ -193,7 +193,134 @@ ip nat inside source list 1 interface g0/0/0 overload</code></pre>
               <th>Status</th>
             </tr>
           </thead>
-          <tbody id="address-rows"></tbody>
+          <tbody id="address-rows">
+            <tr data-group="campus">
+              <td>Main campus</td>
+              <td>VLAN 99 Management</td>
+              <td>192.168.99.0/24</td>
+              <td>192.168.99.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="campus">
+              <td>Main campus</td>
+              <td>VLAN 100 Students</td>
+              <td>10.0.0.0/20</td>
+              <td>10.0.0.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="campus">
+              <td>Main campus</td>
+              <td>VLAN 200 Data Center</td>
+              <td>10.0.16.0/23</td>
+              <td>10.0.16.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="campus">
+              <td>Main campus</td>
+              <td>VLAN 300 Faculty</td>
+              <td>10.0.18.0/23</td>
+              <td>10.0.18.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="campus">
+              <td>Main campus</td>
+              <td>VLAN 600 IT Support</td>
+              <td>10.0.24.0/24</td>
+              <td>10.0.24.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="feu">
+              <td>FEU site</td>
+              <td>VLAN 99 Management</td>
+              <td>10.10.99.0/24</td>
+              <td>10.10.99.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="feu">
+              <td>FEU site</td>
+              <td>VLAN 100 Students</td>
+              <td>10.10.0.0/20</td>
+              <td>10.10.0.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="feu">
+              <td>FEU site</td>
+              <td>VLAN 200 Data Center</td>
+              <td>10.10.16.0/23</td>
+              <td>10.10.16.1</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="feu">
+              <td>FEU site</td>
+              <td>Core2 to FEURouter</td>
+              <td>10.255.255.0/30</td>
+              <td>Point-to-point</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="isp">
+              <td>ISP edge</td>
+              <td>Cable WAN</td>
+              <td>201.201.201.128/29</td>
+              <td>201.201.201.130</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="isp">
+              <td>ISP edge</td>
+              <td>DSL WAN</td>
+              <td>202.202.202.192/29</td>
+              <td>202.202.202.194</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="isp">
+              <td>Public services</td>
+              <td>TFTP</td>
+              <td>120.98.52.48/29</td>
+              <td>120.98.52.49</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="isp">
+              <td>Public services</td>
+              <td>www.cisco.com</td>
+              <td>122.5.128.24/29</td>
+              <td>122.5.128.25</td>
+              <td><span class="status-pass">No overlap</span></td>
+            </tr>
+            <tr data-group="isp">
+              <td>Public services</td>
+              <td>ISP2 DNS</td>
+              <td>201.201.201.136/29</td>
+              <td>201.201.201.137</td>
+              <td><span class="status-check">Adjacent, valid</span></td>
+            </tr>
+            <tr data-group="isp">
+              <td>Public services</td>
+              <td>ISP3 DNS</td>
+              <td>203.203.203.0/29</td>
+              <td>203.203.203.2</td>
+              <td><span class="status-check">Corrected</span></td>
+            </tr>
+            <tr data-group="ipv6">
+              <td>Main campus</td>
+              <td>Students IPv6</td>
+              <td>2001:db8:acad:1::/64</td>
+              <td>2001:db8:acad:1::1</td>
+              <td><span class="status-pass">Configured</span></td>
+            </tr>
+            <tr data-group="ipv6">
+              <td>FEU site</td>
+              <td>Students IPv6</td>
+              <td>2001:db8:acad:2::/64</td>
+              <td>2001:db8:acad:2::1</td>
+              <td><span class="status-pass">Configured</span></td>
+            </tr>
+            <tr data-group="ipv6">
+              <td>Enterprise transit</td>
+              <td>OSPFv3 serial link</td>
+              <td>2001:db8:acad:ff::/64</td>
+              <td>::1 / ::2</td>
+              <td><span class="status-pass">Configured</span></td>
+            </tr>
+          </tbody>
         </table>
       </div>
 
